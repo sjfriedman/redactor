@@ -1,0 +1,23 @@
+# Python engine for the local PDF redactor (install into backend/.venv).
+#   python3 -m venv backend/.venv
+#   source backend/.venv/bin/activate
+#   pip install -r requirements.txt
+#   python -m spacy download en_core_web_lg
+#   python backend/scripts/download_judge_model.py   # optional ~1GB Qwen GGUF
+#
+# Tesseract OCR is a system package, not a pip package:
+#   macOS:   brew install tesseract
+#   Windows: winget install UB-Mannheim.TesseractOCR
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+pymupdf>=1.24.0
+pillow>=10.4.0
+presidio-analyzer>=2.2.355
+presidio-image-redactor>=0.0.56
+pytesseract>=0.3.13
+spacy>=3.7.0
+matplotlib>=3.6.0
+# Local name/address filter. Compiles llama.cpp; Detect PII still works if this fails.
+llama-cpp-python>=0.3.0

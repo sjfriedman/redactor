@@ -1,0 +1,20 @@
+{
+  "name": "local-pdf-redactor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local PDF PII redactor — Electron + Presidio, nothing uploaded",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n web,electron -c green,magenta \"npm --prefix frontend run dev\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "backend": "node scripts/start-backend.js",
+    "frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "electron": "electron .",
+    "postinstall": "npm --prefix frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^35.7.5",
+    "wait-on": "^8.0.2"
+  }
+}
